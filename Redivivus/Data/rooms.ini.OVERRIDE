@@ -193,7 +193,7 @@ set room priority=800
 
 [room2scps2]
 descr=SCP-1499, SCP-330, & SCP-500's containment chambers, in a two-door hallway.
-mesh path=GFX\map\room2scps2_opt.rmesh
+mesh path=Mods\Redivius\GFX\map\room2scps2.rmesh
 shape=2
 commonness = 0
 zone1=1
