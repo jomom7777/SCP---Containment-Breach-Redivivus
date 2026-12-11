@@ -36,7 +36,22 @@ using namespace Steam; // unused as of now (rich presence?)
 //    return false;
 //}
 
+advdebug = true
+
 bool Hook_DrawLoading(int percentage, bool isShortLoading) {
-    B3D::Text(0, 0, "CB-RED is installed and main.as is working.", 5, 5);
+	if (advdebug == true) {
+    	B3D::Text(0, 0, "CB-RED is installed and main.as is working.", 5, 5);
+	}
+}
+
+bool Hook_ExecuteConsoleCommand(string cmd) {
+    if (cmd == "ping") {
+        Console::CreateMessage("Pong!");
+        return true;
+    }
+	if (cmd == "!advanceddebug") {
+		advdebug = true
+		Console::CreateMessage("enabled debug")
+	}
     return false;
 }
