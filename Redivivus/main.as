@@ -9,15 +9,15 @@ using namespace Steam; // unused as of now (rich presence?)
 
 // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // // /
 
-//Achievement Achv005;
-//Achievement Achv330;
-//Achievement AchvKuru;
+Achievement Achv005;
+Achievement Achv330;
+Achievement AchvKuru;
 
-//void Hook_Initialize() {
-//  Achv005 = Achievement::Create("Ornate", true);
-//	Achv330 = Achievement::Create("Take Two", true);
-//	Achv005 = Achievement::Create("Cannibal", false);
-//}
+void Hook_Initialize() {
+	Achv005 = Achievement::Create("Ornate", true);
+	Achv330 = Achievement::Create("Take Two", true);
+	Achv005 = Achievement::Create("Cannibal", false);
+}
 
 //int Hook_CanUseDoor(Door d, bool showMsg, bool playSFX) {
  //   // The key is secretly also SCP-005!
@@ -50,8 +50,9 @@ bool Hook_ExecuteConsoleCommand(string cmd) {
         return true;
     }
 	if (cmd == "!advanceddebug") {
-		advdebug = true
-		Console::CreateMessage("enabled debug")
+		advdebug = true;
+		Console::CreateMessage("enabled debug");
+		return true;
 	}
     return false;
 }
