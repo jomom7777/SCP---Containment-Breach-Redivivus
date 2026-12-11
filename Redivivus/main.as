@@ -14,9 +14,9 @@ Achievement Achv330;
 Achievement AchvKuru;
 
 void Hook_Initialize() {
-	Achv005 = Achievement::Create("Ornate", true);
-	Achv330 = Achievement::Create("Take Two", true);
-	Achv005 = Achievement::Create("Cannibal", false);
+	Achv005 = Achievement::Create("005", true);
+	Achv330 = Achievement::Create("330", true);
+	AchvKuru = Achievement::Create("Kuru", false);
 }
 
 //int Hook_CanUseDoor(Door d, bool showMsg, bool playSFX) {
@@ -36,12 +36,14 @@ void Hook_Initialize() {
 //    return false;
 //}
 
-advdebug = true
+bool advdebug = true;
 
 bool Hook_DrawLoading(int percentage, bool isShortLoading) {
 	if (advdebug == true) {
     	B3D::Text(0, 0, "CB-RED is installed and main.as is working.", 5, 5);
+        return true;
 	}
+    return false;
 }
 
 bool Hook_ExecuteConsoleCommand(string cmd) {
